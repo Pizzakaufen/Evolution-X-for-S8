@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Local manifest for Evolution X 12.5 / Android 17 dreamlte trees.
+  Branch for the five project repositories: main
+
+  Proprietary blobs are not synced from these vendor repositories.
+  Extract them locally after repo sync.
+
+  hardware/samsung must not replace the Evolution X project as a whole,
+  because hardware/samsung/nfc is a separate Evolution X repository.
+-->
+<manifest>
+  <remote name="gh-dreamlte"
+          fetch="https://github.com/Pizzakaufen"
+          revision="main" />
+
+  <remote name="los"
+          fetch="https://github.com/LineageOS"
+          revision="main" />
+
+  <remote name="u8895"
+          fetch="https://codeberg.org/universal8895"
+          revision="main" />
+
+  <project path="device/samsung/dreamlte"
+           name="android_device_samsung_dreamlte"
+           remote="gh-dreamlte"
+           revision="main" />
+
+  <project path="device/samsung/universal8895-common"
+           name="android_device_samsung_universal8895-common"
+           remote="gh-dreamlte"
+           revision="main" />
+
+  <project path="vendor/samsung/dreamlte"
+           name="android_vendor_samsung_dreamlte"
+           remote="gh-dreamlte"
+           revision="main" />
+
+  <project path="vendor/samsung/universal8895-common"
+           name="android_vendor_samsung_universal8895-common"
+           remote="gh-dreamlte"
+           revision="main" />
+
+  <project path="kernel/samsung/universal8895"
+           name="android_kernel_samsung_universal8895"
+           remote="gh-dreamlte"
+           revision="main" />
+
+  <project path="device/samsung_slsi/sepolicy"
+           name="android_device_samsung_slsi_sepolicy"
+           remote="los"
+           revision="main" />
+
+  <!--
+    Checked out beside hardware/samsung, not over it.
+    Evolution X already provides hardware/samsung and hardware/samsung/nfc.
+    After sync, merge only the missing Exynos 8895 modules.
+  -->
+  <project path="hardware/samsung-universal8895"
+           name="android_hardware_samsung"
+           remote="u8895"
+           revision="lineage-23.2" />
+</manifest>
